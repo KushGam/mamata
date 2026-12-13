@@ -18,6 +18,9 @@ const pages = Array.from(deck.querySelectorAll<HTMLElement>('.page'));
 const dotsNav = $('dots');
 const hint = $<HTMLButtonElement>('hint');
 const last = pages.length - 1;
+const cards = pages.map((p) => p.querySelector<HTMLElement>('.card') as HTMLElement);
+const navCount = $('nav-count');
+const progress = $('progress');
 
 let current = 0;
 let opened = false;
@@ -62,6 +65,20 @@ function update(): void {
   // Hide the hint on the last page, or once the guest scrolls down a long page
   hint.classList.toggle('is-hidden', current === last || pages[current].scrollTop > 40);
   if (opened) pages[current].classList.add('seen');
+
+  // Page counter + top progress line
+  navCount.textContent = String(current + 1).padStart(2, '0');
+  const pos = deck.scrollLeft / Math.max(1, deck.clientWidth);
+  progress.style.setProperty('--progress', String((pos + 1) / pages.length));
+
+  // 3D swipe: each card turns by how far it is from the centre of the screen
+  if (!reduceMotion.matches) {
+    cards.forEach((card, i) => {
+      const p = Math.max(-1, Math.min(1, i - pos));
+      card.style.setProperty('--p', p.toFixed(3));
+      card.style.setProperty('--ap', Math.abs(p).toFixed(3));
+    });
+  }
 }
 
 let ticking = false;

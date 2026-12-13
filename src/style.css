@@ -785,7 +785,7 @@ p.body + p.body { margin-top: 14px; }
 }
 .medal svg { width: 19px; height: 19px; fill: none; stroke: #e8c97f; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .who { font: 600 1.08rem/1.1 "Cormorant Garamond", serif; }
-.what { font: 700 .54rem/1 "Lato", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.what { font: 700 .54rem/1.35 "Lato", sans-serif; max-width: 84px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 
 /* ---------- Photo sheen on reveal ---------- */
 .polaroid { transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease; }
@@ -807,6 +807,78 @@ p.body + p.body { margin-top: 14px; }
   100% { opacity: 0; background-position: -40% 0; }
 }
 
+/* ---------- Modern navigation: glass bar + progress line ---------- */
+.navbar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--safe-b) + 14px);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 5px 5px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.85);
+  box-shadow: 0 12px 30px -14px rgba(31,74,58,.45), inset 0 1px 0 rgba(255,255,255,.9);
+  transform: translateX(-50%);
+  transition: opacity .35s ease, visibility .35s;
+}
+.navbar .dots { position: static; transform: none; left: auto; bottom: auto; }
+.nav-count {
+  min-width: 2ch;
+  font: 600 1rem/1 "Cormorant Garamond", serif;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.navbar .hint {
+  position: static;
+  right: auto; bottom: auto;
+  box-shadow: none;
+  background: var(--ink);
+  color: #fff;
+  border-color: transparent;
+  padding: 10px 14px;
+  max-width: 120px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width .4s ease, padding .4s ease, opacity .3s ease, visibility .3s;
+}
+.navbar .hint .arrow { color: #e8c97f; }
+.navbar .hint.is-hidden { max-width: 0; padding-inline: 0; border-width: 0; }
+.intro-open .navbar, .intro-open .progress { opacity: 0; visibility: hidden; }
+
+.progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: calc(var(--safe-t) + 3px);
+  z-index: 20;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.progress span {
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  background: linear-gradient(90deg, #d9b86a, #f3dc9c, #b08a3e);
+  box-shadow: 0 0 10px rgba(217,184,106,.7);
+  border-radius: 0 3px 3px 0;
+}
+
+/* 3D swipe: cards turn and settle as they snap (driven by --p from main.ts) */
+.page { perspective: 1400px; }
+.card {
+  transform: translateZ(0) rotateY(calc(var(--p, 0) * -16deg)) scale(calc(1 - var(--ap, 0) * .08));
+  opacity: calc(1 - var(--ap, 0) * .35);
+  transform-origin: calc(50% + var(--p, 0) * 50%) 50%;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .deck { scroll-behavior: auto; }
@@ -816,5 +888,6 @@ p.body + p.body { margin-top: 14px; }
   .foil { background-position: 30% 50%; }
   .balloon { bottom: var(--rest); }
   .tw { opacity: .6; }
+  .card { transform: none; opacity: 1; }
   .circuit-msg { opacity: 1; translate: none; }
 }
