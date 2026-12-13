@@ -296,60 +296,50 @@ function makeBalloons(): void {
 makeBalloons();
 
 /* ------------------------------------------------------------------ */
-/* Mamata's page: current pulses + interactive circuit                 */
+/* Mamata's page: tap the graduation cap to toss it                    */
 /* ------------------------------------------------------------------ */
 
-function syncSmil(): void {
-  for (const svg of Array.from(document.querySelectorAll<SVGSVGElement>('.bloom-band'))) {
-    if (reduceMotion.matches) svg.pauseAnimations();
-    else svg.unpauseAnimations();
-  }
-}
-syncSmil();
-reduceMotion.addEventListener('change', syncSmil);
-
-function sparks(container: HTMLElement, ox: string, oy: string): void {
+function petalBurst(container: HTMLElement, ox: string, oy: string): void {
   if (reduceMotion.matches) return;
-  const colors = ['#fff3c9', '#f3dc9c', '#f7b8c6', '#ffffff', '#e3c27a'];
-  for (let n = 0; n < 16; n++) {
+  const colors = ['#f4c6cf', '#f3dc9c', '#ffffff', '#b08a3e', '#a9c7b4', '#e79cad'];
+  for (let n = 0; n < 18; n++) {
     const s = document.createElement('span');
     s.className = 'burst';
-    const angle = Math.random() * Math.PI * 2;
-    const dist = 40 + Math.random() * 70;
+    const angle = ((-175 + Math.random() * 170) * Math.PI) / 180; // mostly upward
+    const dist = 50 + Math.random() * 80;
     s.style.setProperty('--ox', ox);
     s.style.setProperty('--oy', oy);
     s.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
     s.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist)}px`);
     s.style.setProperty('--rot', `${Math.round(Math.random() * 360)}deg`);
     s.style.setProperty('--c', colors[n % colors.length]);
-    s.style.setProperty('--delay', `${(0.45 + Math.random() * 0.25).toFixed(2)}s`);
+    s.style.setProperty('--delay', `${(0.15 + Math.random() * 0.25).toFixed(2)}s`);
     s.addEventListener('animationend', () => s.remove(), { once: true });
     container.appendChild(s);
   }
 }
 
-function setupCircuit(): void {
-  const btn = document.getElementById('circuit') as HTMLButtonElement | null;
-  const msg = document.getElementById('circuit-msg');
+function setupCapToss(): void {
+  const btn = document.getElementById('toss') as HTMLButtonElement | null;
+  const msg = document.getElementById('toss-msg');
   if (!btn || !msg) return;
-  const label = btn.querySelector('.sr-only');
 
   btn.addEventListener('click', () => {
-    const on = btn.getAttribute('aria-pressed') !== 'true';
-    btn.setAttribute('aria-pressed', String(on));
-    if (label) label.textContent = on ? 'Open the circuit' : 'Close the circuit';
-    msg.classList.toggle('show', on);
-    msg.innerHTML = on
-      ? 'Circuit complete! Congratulations, <b>Engineer Mamata</b>. Your future is fully charged ⚡'
-      : '';
-    if (on) {
-      navigator.vibrate?.([10, 40, 14]);
-      // The LED sits at about 80% across, 45% down the board
-      sparks(btn.parentElement as HTMLElement, '82%', '52%');
-    }
+    // Restart the toss animation on every tap
+    btn.classList.remove('tossing');
+    void btn.offsetWidth;
+    btn.classList.add('tossing');
+
+    msg.innerHTML = 'Congratulations, <b>Er. Mamata</b>! The sky is the limit 🎓';
+    msg.classList.add('show');
+    navigator.vibrate?.(12);
+    petalBurst(btn.parentElement as HTMLElement, '50%', '38%');
+  });
+  btn.addEventListener('animationend', (e) => {
+    if (e.animationName === 'cap-toss') btn.classList.remove('tossing');
   });
 }
-setupCircuit();
+setupCapToss();
 
 /* ------------------------------------------------------------------ */
 /* RSVP details from config: date, add-to-calendar, share            */
