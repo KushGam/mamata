@@ -296,7 +296,7 @@ function makeBalloons(): void {
 makeBalloons();
 
 /* ------------------------------------------------------------------ */
-/* Mamata's page: tap the graduation cap to toss it                    */
+/* Radha's page: tap the graduation cap to toss it                     */
 /* ------------------------------------------------------------------ */
 
 function petalBurst(container: HTMLElement, ox: string, oy: string): void {
@@ -330,7 +330,7 @@ function setupCapToss(): void {
     void btn.offsetWidth;
     btn.classList.add('tossing');
 
-    msg.innerHTML = 'Congratulations, <b>Er. Mamata</b>! The sky is the limit 🎓';
+    msg.innerHTML = btn.dataset.msg ?? '';
     msg.classList.add('show');
     navigator.vibrate?.(12);
     petalBurst(btn.parentElement as HTMLElement, '50%', '38%');
@@ -340,6 +340,98 @@ function setupCapToss(): void {
   });
 }
 setupCapToss();
+
+/* Mamata's interactive circuit board: close the switch, the LED blooms */
+function sparks(container: HTMLElement, ox: string, oy: string): void {
+  if (reduceMotion.matches) return;
+  const colors = ['#fff3c9', '#f3dc9c', '#f7b8c6', '#ffffff', '#e3c27a'];
+  for (let n = 0; n < 16; n++) {
+    const s = document.createElement('span');
+    s.className = 'burst';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 40 + Math.random() * 70;
+    s.style.setProperty('--ox', ox);
+    s.style.setProperty('--oy', oy);
+    s.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
+    s.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist)}px`);
+    s.style.setProperty('--rot', `${Math.round(Math.random() * 360)}deg`);
+    s.style.setProperty('--c', colors[n % colors.length]);
+    s.style.setProperty('--delay', `${(0.45 + Math.random() * 0.25).toFixed(2)}s`);
+    s.addEventListener('animationend', () => s.remove(), { once: true });
+    container.appendChild(s);
+  }
+}
+
+function setupCircuit(): void {
+  const btn = document.getElementById('circuit') as HTMLButtonElement | null;
+  const msg = document.getElementById('circuit-msg');
+  if (!btn || !msg) return;
+  const label = btn.querySelector('.sr-only');
+
+  btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    if (label) label.textContent = on ? 'Open the circuit' : 'Close the circuit';
+    msg.classList.toggle('show', on);
+    msg.innerHTML = on
+      ? 'Circuit complete! Congratulations, <b>Er. Mamata</b>. Your future is fully charged ⚡'
+      : '';
+    if (on) {
+      navigator.vibrate?.([10, 40, 14]);
+      // The LED sits at about 80% across, 45% down the board
+      sparks(btn.parentElement as HTMLElement, '82%', '52%');
+    }
+  });
+}
+setupCircuit();
+
+/* Mamata's circuit divider: tap / click / Enter / Space to power it on */
+function setupCircuitDivider(): void {
+  const wrap = document.getElementById('cdiv-wrap');
+  const btn = document.getElementById('cdiv') as HTMLButtonElement | null;
+  const svg = btn?.querySelector('svg');
+  if (!wrap || !btn || !svg) return;
+  let offTimer: number | undefined;
+
+  const burst = (): void => {
+    wrap.querySelectorAll('.burst').forEach((b) => b.remove()); // clean restart on fast taps
+    if (reduceMotion.matches) return;
+    const w = wrap.getBoundingClientRect();
+    const r = svg.getBoundingClientRect();
+    const ox = `${r.left - w.left + r.width / 2}px`;
+    const oy = `${r.top - w.top + r.height / 2}px`;
+    const petals = ['#f4c6cf', '#fbe1e6', '#e79cad', '#ffffff'];
+    for (let n = 0; n < 26; n++) {
+      const isSpark = n % 2 === 0;
+      const b = document.createElement('span');
+      b.className = isSpark ? 'burst spark' : 'burst';
+      const angle = Math.random() * Math.PI * 2;
+      const dist = (isSpark ? 40 : 30) + Math.random() * (isSpark ? 90 : 60);
+      b.style.setProperty('--ox', ox);
+      b.style.setProperty('--oy', oy);
+      b.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
+      // flatten the burst vertically so it stays near the divider row
+      b.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist * 0.45)}px`);
+      b.style.setProperty('--rot', `${Math.round(Math.random() * 540 - 270)}deg`);
+      b.style.setProperty('--c', petals[n % petals.length]);
+      b.style.setProperty('--delay', `${(Math.random() * 0.2).toFixed(2)}s`);
+      b.addEventListener('animationend', () => b.remove(), { once: true });
+      wrap.appendChild(b);
+    }
+  };
+
+  // A <button> already fires click for taps, mouse clicks, Enter and Space
+  btn.addEventListener('click', () => {
+    window.clearTimeout(offTimer);
+    btn.classList.remove('powered');
+    void btn.getBoundingClientRect(); // force a reflow so every animation restarts from the start
+    btn.classList.add('powered');
+    burst();
+    navigator.vibrate?.([12, 30, 18]);
+    offTimer = window.setTimeout(() => btn.classList.remove('powered'), reduceMotion.matches ? 1200 : 1900);
+  });
+}
+setupCircuitDivider();
 
 /* ------------------------------------------------------------------ */
 /* RSVP details from config: date, add-to-calendar, share            */

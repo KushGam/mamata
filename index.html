@@ -168,17 +168,6 @@
         <circle cx="19" cy="10" r="1" fill="#f4b6c2" stroke="none"/>
       </svg>
     </symbol>
-    <!-- Variant: graduation cap (Mamata), green + gold like the welcome cap -->
-    <symbol id="divider-cap" viewBox="0 0 240 24">
-      <use href="#divider-base" x="0" y="0" width="240" height="24"/>
-      <svg x="102" y="-1" width="36" height="26" viewBox="0 4 90 58" overflow="visible">
-        <path d="M24 30v13c0 6 10 10 21 10s21-4 21-10V30L45 38Z" fill="#2b5c49"/>
-        <path d="M45 8 86 24 45 40 4 24Z" fill="#1f4a3a" stroke="#b08a3e" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M45 24 72 30V46" fill="none" stroke="#b08a3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M69 45h6l3 12H66Z" fill="#b08a3e"/>
-        <circle cx="45" cy="24" r="4" fill="#b08a3e"/>
-      </svg>
-    </symbol>
 
     <!-- Edge sprig -->
     <symbol id="sprig" viewBox="0 0 40 120">
@@ -320,11 +309,11 @@
         <span class="label">Celebrating</span>
         <ul class="trio-list">
           <li><a href="#p2" data-go="1">
-            <span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3H4v6a5 5 0 0 0 10 0V3h-1"/><path d="M9 14v1.5a5 5 0 0 0 10 0V12"/><circle cx="19" cy="10" r="2.2"/></svg></span>
-            <span class="who">RN Radha</span><span class="what">Graduate</span>
+            <span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 2 9l10 5 10-5Z"/><path d="M6 11v4.5c0 1.6 2.7 3 6 3s6-1.4 6-3V11"/><path d="M22 9v5"/></svg></span>
+            <span class="who">Radha</span><span class="what">RN Graduate</span>
           </a></li>
           <li><a href="#p3" data-go="2">
-            <span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 2 9l10 5 10-5Z"/><path d="M6 11v4.5c0 1.6 2.7 3 6 3s6-1.4 6-3V11"/><path d="M22 9v5"/></svg></span>
+            <span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 4c.7 4.4 2.6 6.3 7 7-4.4.7-6.3 2.6-7 7-.7-4.4-2.6-6.3-7-7 4.4-.7 6.3-2.6 7-7Z"/><path d="M19 3v3.5M17.25 4.75h3.5"/></svg></span>
             <span class="who">Mamata</span><span class="what what--asis">Er. Graduate</span>
           </a></li>
           <li><a href="#p4" data-go="3">
@@ -370,6 +359,30 @@
       <svg class="divider" aria-hidden="true" focusable="false"><use href="#divider-steth"/></svg>
 
       <p class="body">Every long night, every early morning, and every step of hard work led to this moment. We're so proud of how far Radha has come, and we can't wait to celebrate her with you.</p>
+
+      <!-- Graduation cap: tap to toss it (tassel swings, petals burst) -->
+      <div class="cap-toss">
+        <span class="label">Toss the cap</span>
+        <button class="toss" id="toss" type="button" aria-describedby="toss-msg" data-msg="Congratulations, &lt;b&gt;RN Radha&lt;/b&gt;! The sky is the limit 🎓">
+          <span class="sr-only">Toss Radha's graduation cap</span>
+          <span class="toss-shadow" aria-hidden="true"></span>
+          <svg class="toss-cap" viewBox="0 0 90 64" aria-hidden="true" focusable="false">
+            <path d="M24 30v13c0 6 10 10 21 10s21-4 21-10V30L45 38Z" fill="#2b5c49"/>
+            <path d="M45 8 86 24 45 40 4 24Z" fill="#1f4a3a"/>
+            <path d="M45 8 86 24 45 40 4 24Z" fill="none" stroke="#b08a3e" stroke-width=".8" opacity=".55"/>
+            <use href="#rose" x="14" y="36" width="16" height="16"/>
+            <use href="#leaf" x="4" y="42" width="12" height="5"/>
+            <g class="tassel">
+              <path d="M45 24 72 30V46" fill="none" stroke="#b08a3e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M69.5 45h5l2.5 12h-10Z" fill="#b08a3e"/>
+              <circle cx="72" cy="45" r="2.4" fill="#c9a256"/>
+            </g>
+            <circle cx="45" cy="24" r="2.6" fill="#b08a3e"/>
+          </svg>
+        </button>
+        <p class="toss-hint">Tap the cap</p>
+        <p class="toss-msg" id="toss-msg" aria-live="polite"></p>
+      </div>
     </article>
   </section>
 
@@ -394,35 +407,137 @@
       </figure>
 
       <h2 class="name">Er. Mamata Paudel</h2>
-      <span class="tag">Er. Graduate</span>
       <p class="caption">Electrical Engineering · George Mason University</p>
 
-      <svg class="divider" aria-hidden="true" focusable="false"><use href="#divider-cap"/></svg>
+      <!-- Circuit-board divider: tap to power on (Mamata's page only) -->
+      <div class="cdiv-wrap" id="cdiv-wrap">
+        <button class="cdiv" id="cdiv" type="button" aria-label="Power up Mamata's circuit" aria-describedby="cdiv-hint">
+          <svg viewBox="0 0 320 60" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="cdivGlow">
+                <stop offset="0" stop-color="#f6c453" stop-opacity=".95"/>
+                <stop offset=".5" stop-color="#f6c453" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#f6c453" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="cdivBlur" x="-20%" y="-200%" width="140%" height="500%">
+                <feGaussianBlur stdDeviation="1.6" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <circle class="chip-glow" cx="160" cy="30" r="44" fill="url(#cdivGlow)"/>
+            <g class="traces">
+          <path class="trace" d="M134 22H116L106 12H70L62 20H24"/>
+          <path class="trace" d="M186 22H204L214 12H250L258 20H296"/>
+          <path class="trace" d="M134 30H10"/>
+          <path class="trace" d="M186 30H310"/>
+          <path class="trace" d="M134 38H116L106 48H58L50 40H34"/>
+          <path class="trace" d="M186 38H204L214 48H262L270 40H286"/>
+            </g>
+            <g class="flows" filter="url(#cdivBlur)">
+          <path class="flow" d="M134 22H116L106 12H70L62 20H24" pathLength="100" style="--i:0"/>
+          <path class="flow" d="M186 22H204L214 12H250L258 20H296" pathLength="100" style="--i:1"/>
+          <path class="flow" d="M134 30H10" pathLength="100" style="--i:2"/>
+          <path class="flow" d="M186 30H310" pathLength="100" style="--i:3"/>
+          <path class="flow" d="M134 38H116L106 48H58L50 40H34" pathLength="100" style="--i:4"/>
+          <path class="flow" d="M186 38H204L214 48H262L270 40H286" pathLength="100" style="--i:5"/>
+            </g>
+            <g class="surges" filter="url(#cdivBlur)">
+          <path class="surge" d="M134 22H116L106 12H70L62 20H24" pathLength="100"/>
+          <path class="surge" d="M186 22H204L214 12H250L258 20H296" pathLength="100"/>
+          <path class="surge" d="M134 30H10" pathLength="100"/>
+          <path class="surge" d="M186 30H310" pathLength="100"/>
+          <path class="surge" d="M134 38H116L106 48H58L50 40H34" pathLength="100"/>
+          <path class="surge" d="M186 38H204L214 48H262L270 40H286" pathLength="100"/>
+            </g>
+            <g class="halos">
+          <circle class="node-halo" cx="24" cy="20" r="9" style="--i:1"/>
+          <circle class="node-halo" cx="296" cy="20" r="9" style="--i:1"/>
+          <circle class="node-halo" cx="10" cy="30" r="9" style="--i:2"/>
+          <circle class="node-halo" cx="310" cy="30" r="9" style="--i:2"/>
+          <circle class="node-halo" cx="34" cy="40" r="9" style="--i:0"/>
+          <circle class="node-halo" cx="286" cy="40" r="9" style="--i:0"/>
+            </g>
+            <g class="nodes">
+          <circle class="node" cx="24" cy="20" r="4" style="--i:1"/>
+          <circle class="node" cx="296" cy="20" r="4" style="--i:1"/>
+          <circle class="node" cx="10" cy="30" r="4" style="--i:2"/>
+          <circle class="node" cx="310" cy="30" r="4" style="--i:2"/>
+          <circle class="node" cx="34" cy="40" r="4" style="--i:0"/>
+          <circle class="node" cx="286" cy="40" r="4" style="--i:0"/>
+            </g>
+            <circle class="ripple" cx="160" cy="30" r="22"/>
+            <path class="pins" d="M146 12V7M155 12V7M165 12V7M174 12V7M146 48V53M155 48V53M165 48V53M174 48V53"/>
+            <rect class="chip" x="134" y="12" width="52" height="36" rx="7"/>
+            <g class="chip-cap">
+              <path d="M151 31.5v4.2c0 1.9 4 3.3 9 3.3s9-1.4 9-3.3v-4.2l-9 3.6Z" fill="#b08a3e"/>
+              <path d="M160 20.5 175 26.5 160 32.5 145 26.5Z" fill="#f6c453"/>
+              <path d="M160 26.5 171 29V35" fill="none" stroke="#f6c453" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M169.8 34.6h2.4l.9 3.6h-4.2Z" fill="#f6c453"/>
+              <circle cx="160" cy="26.5" r="1.3" fill="#1f4a3a"/>
+            </g>
+          </svg>
+        </button>
+        <span class="cdiv-hint" id="cdiv-hint">Tap the circuit</span>
+      </div>
 
       <p class="body">From circuits to code, late nights to big breakthroughs, Mamata has built her future one problem at a time. We're so proud of her hard work and can't wait to celebrate this milestone together.</p>
 
-      <!-- Graduation cap: tap to toss it (tassel swings, petals burst) -->
-      <div class="cap-toss">
-        <span class="label">Toss the cap</span>
-        <button class="toss" id="toss" type="button" aria-describedby="toss-msg">
-          <span class="sr-only">Toss Mamata's graduation cap</span>
-          <span class="toss-shadow" aria-hidden="true"></span>
-          <svg class="toss-cap" viewBox="0 0 90 64" aria-hidden="true" focusable="false">
-            <path d="M24 30v13c0 6 10 10 21 10s21-4 21-10V30L45 38Z" fill="#2b5c49"/>
-            <path d="M45 8 86 24 45 40 4 24Z" fill="#1f4a3a"/>
-            <path d="M45 8 86 24 45 40 4 24Z" fill="none" stroke="#b08a3e" stroke-width=".8" opacity=".55"/>
-            <use href="#rose" x="14" y="36" width="16" height="16"/>
-            <use href="#leaf" x="4" y="42" width="12" height="5"/>
-            <g class="tassel">
-              <path d="M45 24 72 30V46" fill="none" stroke="#b08a3e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M69.5 45h5l2.5 12h-10Z" fill="#b08a3e"/>
-              <circle cx="72" cy="45" r="2.4" fill="#c9a256"/>
+      <!-- Interactive PCB: close the switch, current flows, the LED blooms into a rose -->
+      <div class="circuit-toy">
+        <span class="label">Power up her future</span>
+        <button class="circuit" id="circuit" type="button" aria-pressed="false" aria-describedby="circuit-msg">
+          <span class="sr-only">Close the circuit</span>
+          <svg viewBox="0 0 300 150" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="ledGlow">
+                <stop offset="0" stop-color="#ffd6e0" stop-opacity=".95"/>
+                <stop offset=".45" stop-color="#f7a6ba" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#f7a6ba" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- mounting holes -->
+            <g fill="none" stroke="#d9b86a" stroke-width="1.2" opacity=".7">
+              <circle cx="10" cy="10" r="4"/><circle cx="290" cy="10" r="4"/><circle cx="10" cy="140" r="4"/><circle cx="290" cy="140" r="4"/>
             </g>
-            <circle cx="45" cy="24" r="2.6" fill="#b08a3e"/>
+            <!-- copper/gold traces -->
+            <g fill="none" stroke="#d9b86a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M30 64V20H110"/>
+              <path d="M150 20H176L180 12L188 28L196 12L204 28L208 20H240V56"/>
+              <path d="M240 80V130H30V80"/>
+              <path d="M17 64H43" stroke-width="2.6"/>
+              <path d="M23 78H37" stroke-width="4"/>
+            </g>
+            <!-- flowing current (visible when closed) -->
+            <path class="current" d="M30 64V20H240V56M240 80V130H30V80" fill="none" stroke="#fff3c9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- switch -->
+            <circle cx="110" cy="20" r="3.4" fill="#173a2d" stroke="#d9b86a" stroke-width="1.4"/>
+            <circle cx="150" cy="20" r="3.4" fill="#173a2d" stroke="#d9b86a" stroke-width="1.4"/>
+            <line class="lever" x1="110" y1="20" x2="147" y2="20" stroke="#f3ead6" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- LED -->
+            <circle class="led-glow" cx="240" cy="67" r="30" fill="url(#ledGlow)"/>
+            <path class="led-body" d="M228 56H252L240 76Z" stroke="#d9b86a" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M228 78H252M240 76V80" stroke="#d9b86a" stroke-width="1.8" stroke-linecap="round"/>
+            <g class="led-rays" fill="none" stroke="#d9b86a" stroke-width="1.2" stroke-linecap="round">
+              <path d="M256 60L266 54M262 53l4 1-1 4"/>
+              <path d="M258 70L268 66M264 65l4 1-1 4"/>
+            </g>
+            <use class="led-bloom" href="#rose" x="257" y="36" width="34" height="34"/>
+            <!-- silkscreen labels -->
+            <g class="silk" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#f3ead6" opacity=".75">
+              <text x="46" y="75">9V</text>
+              <text x="118" y="40">S1</text>
+              <text x="177" y="44">R1 1kΩ</text>
+              <text x="220" y="100">LED1</text>
+            </g>
+            <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="1.5" text-anchor="middle">
+              <text class="toy-open" x="132" y="86" fill="#f3ead6">TAP TO CLOSE</text>
+              <text class="toy-open" x="132" y="100" fill="#f3ead6">THE CIRCUIT</text>
+              <text class="toy-closed" x="132" y="86" fill="#f3dc9c">V = I · R</text>
+              <text class="toy-closed" x="132" y="100" fill="#f7b8c6">♥ = MAMATA</text>
+            </g>
           </svg>
         </button>
-        <p class="toss-hint">Tap the cap</p>
-        <p class="toss-msg" id="toss-msg" aria-live="polite"></p>
+        <p class="circuit-msg" id="circuit-msg" aria-live="polite"></p>
       </div>
     </article>
   </section>
