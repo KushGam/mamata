@@ -386,7 +386,7 @@ function setupCircuit(): void {
 setupCircuit();
 
 /* ------------------------------------------------------------------ */
-/* RSVP details from config: date, add-to-calendar, share            */
+/* RSVP details from config: date, add-to-calendar                   */
 /* ------------------------------------------------------------------ */
 
 /** Parse 'YYYY-MM-DDTHH:mm' as a local date, or null if blank/invalid. */
@@ -436,16 +436,6 @@ function setupEventDetails(): void {
     const addCal = $<HTMLButtonElement>('add-cal');
     addCal.hidden = false;
     addCal.addEventListener('click', () => downloadIcs(start, end));
-  }
-
-  if (typeof navigator.share === 'function') {
-    const share = $<HTMLButtonElement>('share');
-    share.hidden = false;
-    share.addEventListener('click', () => {
-      navigator
-        .share({ title: "You're Invited · The Paudel Family", text: 'Join us to celebrate!', url: location.href })
-        .catch(() => undefined); // user cancelled
-    });
   }
 }
 setupEventDetails();
