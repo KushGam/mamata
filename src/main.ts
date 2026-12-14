@@ -385,54 +385,6 @@ function setupCircuit(): void {
 }
 setupCircuit();
 
-/* Mamata's circuit divider: tap / click / Enter / Space to power it on */
-function setupCircuitDivider(): void {
-  const wrap = document.getElementById('cdiv-wrap');
-  const btn = document.getElementById('cdiv') as HTMLButtonElement | null;
-  const svg = btn?.querySelector('svg');
-  if (!wrap || !btn || !svg) return;
-  let offTimer: number | undefined;
-
-  const burst = (): void => {
-    wrap.querySelectorAll('.burst').forEach((b) => b.remove()); // clean restart on fast taps
-    if (reduceMotion.matches) return;
-    const w = wrap.getBoundingClientRect();
-    const r = svg.getBoundingClientRect();
-    const ox = `${r.left - w.left + r.width / 2}px`;
-    const oy = `${r.top - w.top + r.height / 2}px`;
-    const petals = ['#f4c6cf', '#fbe1e6', '#e79cad', '#ffffff'];
-    for (let n = 0; n < 26; n++) {
-      const isSpark = n % 2 === 0;
-      const b = document.createElement('span');
-      b.className = isSpark ? 'burst spark' : 'burst';
-      const angle = Math.random() * Math.PI * 2;
-      const dist = (isSpark ? 40 : 30) + Math.random() * (isSpark ? 90 : 60);
-      b.style.setProperty('--ox', ox);
-      b.style.setProperty('--oy', oy);
-      b.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
-      // flatten the burst vertically so it stays near the divider row
-      b.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist * 0.45)}px`);
-      b.style.setProperty('--rot', `${Math.round(Math.random() * 540 - 270)}deg`);
-      b.style.setProperty('--c', petals[n % petals.length]);
-      b.style.setProperty('--delay', `${(Math.random() * 0.2).toFixed(2)}s`);
-      b.addEventListener('animationend', () => b.remove(), { once: true });
-      wrap.appendChild(b);
-    }
-  };
-
-  // A <button> already fires click for taps, mouse clicks, Enter and Space
-  btn.addEventListener('click', () => {
-    window.clearTimeout(offTimer);
-    btn.classList.remove('powered');
-    void btn.getBoundingClientRect(); // force a reflow so every animation restarts from the start
-    btn.classList.add('powered');
-    burst();
-    navigator.vibrate?.([12, 30, 18]);
-    offTimer = window.setTimeout(() => btn.classList.remove('powered'), reduceMotion.matches ? 1200 : 1900);
-  });
-}
-setupCircuitDivider();
-
 /* ------------------------------------------------------------------ */
 /* RSVP details from config: date, add-to-calendar, share            */
 /* ------------------------------------------------------------------ */

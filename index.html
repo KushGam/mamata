@@ -257,7 +257,7 @@
             <stop offset="0" stop-color="#f3dc9c"/><stop offset=".5" stop-color="#c9a256"/><stop offset="1" stop-color="#8a6a2a"/>
           </linearGradient>
         </defs>
-        <path d="M0-36C9-37 15-31 22-30 30-28 36-20 35-11 37-3 33 4 35 12 36 22 28 29 20 32 12 36 4 33-4 36-13 37-20 31-27 28-35 23-36 14-34 5-37-4-33-11-34-20-29-28-20-31-13-35-6-35 0-36Z" fill="url(#wax)"/>
+        <path d="M0-36C9-37 15-31 22-30 30-28 36-20 35-11 37-3 33 4 35 12 36 22 28 29 20 32 12 36 4 33-4 36-13 37-20 31-27 28-35 23-36 14-34 5-37-4-33-11-34-20-29-28-20-31-13-35-6-35-3-36 0-36Z" fill="url(#wax)"/>
         <circle r="24" fill="none" stroke="url(#sealGold)" stroke-width="1.2" opacity=".85"/>
         <circle r="20.5" fill="none" stroke="url(#sealGold)" stroke-width=".6" stroke-dasharray="1.5 2.5" opacity=".8"/>
         <g fill="url(#sealGold)">
@@ -313,7 +313,7 @@
             <span class="who">Radha</span><span class="what">RN Graduate</span>
           </a></li>
           <li><a href="#p3" data-go="2">
-            <span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 4c.7 4.4 2.6 6.3 7 7-4.4.7-6.3 2.6-7 7-.7-4.4-2.6-6.3-7-7 4.4-.7 6.3-2.6 7-7Z"/><path d="M19 3v3.5M17.25 4.75h3.5"/></svg></span>
+            <span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 2 9l10 5 10-5Z"/><path d="M6 11v4.5c0 1.6 2.7 3 6 3s6-1.4 6-3V11"/><path d="M22 9v5"/></svg></span>
             <span class="who">Mamata</span><span class="what what--asis">Er. Graduate</span>
           </a></li>
           <li><a href="#p4" data-go="3">
@@ -409,22 +409,9 @@
       <h2 class="name">Er. Mamata Paudel</h2>
       <p class="caption">Electrical Engineering · George Mason University</p>
 
-      <!-- Circuit-board divider: tap to power on (Mamata's page only) -->
-      <div class="cdiv-wrap" id="cdiv-wrap">
-        <button class="cdiv" id="cdiv" type="button" aria-label="Power up Mamata's circuit" aria-describedby="cdiv-hint">
-          <svg viewBox="0 0 320 60" aria-hidden="true" focusable="false">
-            <defs>
-              <radialGradient id="cdivGlow">
-                <stop offset="0" stop-color="#f6c453" stop-opacity=".95"/>
-                <stop offset=".5" stop-color="#f6c453" stop-opacity=".35"/>
-                <stop offset="1" stop-color="#f6c453" stop-opacity="0"/>
-              </radialGradient>
-              <filter id="cdivBlur" x="-20%" y="-200%" width="140%" height="500%">
-                <feGaussianBlur stdDeviation="1.6" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-            <circle class="chip-glow" cx="160" cy="30" r="44" fill="url(#cdivGlow)"/>
+      <!-- Circuit-board divider (decorative, static) -->
+      <div class="cdiv" aria-hidden="true">
+        <svg viewBox="0 0 320 60" focusable="false">
             <g class="traces">
           <path class="trace" d="M134 22H116L106 12H70L62 20H24"/>
           <path class="trace" d="M186 22H204L214 12H250L258 20H296"/>
@@ -433,39 +420,14 @@
           <path class="trace" d="M134 38H116L106 48H58L50 40H34"/>
           <path class="trace" d="M186 38H204L214 48H262L270 40H286"/>
             </g>
-            <g class="flows" filter="url(#cdivBlur)">
-          <path class="flow" d="M134 22H116L106 12H70L62 20H24" pathLength="100" style="--i:0"/>
-          <path class="flow" d="M186 22H204L214 12H250L258 20H296" pathLength="100" style="--i:1"/>
-          <path class="flow" d="M134 30H10" pathLength="100" style="--i:2"/>
-          <path class="flow" d="M186 30H310" pathLength="100" style="--i:3"/>
-          <path class="flow" d="M134 38H116L106 48H58L50 40H34" pathLength="100" style="--i:4"/>
-          <path class="flow" d="M186 38H204L214 48H262L270 40H286" pathLength="100" style="--i:5"/>
-            </g>
-            <g class="surges" filter="url(#cdivBlur)">
-          <path class="surge" d="M134 22H116L106 12H70L62 20H24" pathLength="100"/>
-          <path class="surge" d="M186 22H204L214 12H250L258 20H296" pathLength="100"/>
-          <path class="surge" d="M134 30H10" pathLength="100"/>
-          <path class="surge" d="M186 30H310" pathLength="100"/>
-          <path class="surge" d="M134 38H116L106 48H58L50 40H34" pathLength="100"/>
-          <path class="surge" d="M186 38H204L214 48H262L270 40H286" pathLength="100"/>
-            </g>
-            <g class="halos">
-          <circle class="node-halo" cx="24" cy="20" r="9" style="--i:1"/>
-          <circle class="node-halo" cx="296" cy="20" r="9" style="--i:1"/>
-          <circle class="node-halo" cx="10" cy="30" r="9" style="--i:2"/>
-          <circle class="node-halo" cx="310" cy="30" r="9" style="--i:2"/>
-          <circle class="node-halo" cx="34" cy="40" r="9" style="--i:0"/>
-          <circle class="node-halo" cx="286" cy="40" r="9" style="--i:0"/>
-            </g>
             <g class="nodes">
-          <circle class="node" cx="24" cy="20" r="4" style="--i:1"/>
-          <circle class="node" cx="296" cy="20" r="4" style="--i:1"/>
-          <circle class="node" cx="10" cy="30" r="4" style="--i:2"/>
-          <circle class="node" cx="310" cy="30" r="4" style="--i:2"/>
-          <circle class="node" cx="34" cy="40" r="4" style="--i:0"/>
-          <circle class="node" cx="286" cy="40" r="4" style="--i:0"/>
+          <circle class="node" cx="24" cy="20" r="4"/>
+          <circle class="node" cx="296" cy="20" r="4"/>
+          <circle class="node" cx="10" cy="30" r="4"/>
+          <circle class="node" cx="310" cy="30" r="4"/>
+          <circle class="node" cx="34" cy="40" r="4"/>
+          <circle class="node" cx="286" cy="40" r="4"/>
             </g>
-            <circle class="ripple" cx="160" cy="30" r="22"/>
             <path class="pins" d="M146 12V7M155 12V7M165 12V7M174 12V7M146 48V53M155 48V53M165 48V53M174 48V53"/>
             <rect class="chip" x="134" y="12" width="52" height="36" rx="7"/>
             <g class="chip-cap">
@@ -475,12 +437,12 @@
               <path d="M169.8 34.6h2.4l.9 3.6h-4.2Z" fill="#f6c453"/>
               <circle cx="160" cy="26.5" r="1.3" fill="#1f4a3a"/>
             </g>
-          </svg>
-        </button>
-        <span class="cdiv-hint" id="cdiv-hint">Tap the circuit</span>
+        </svg>
       </div>
 
-      <p class="body">From circuits to code, late nights to big breakthroughs, Mamata has built her future one problem at a time. We're so proud of her hard work and can't wait to celebrate this milestone together.</p>
+      <div class="para-box">
+        <p class="body">From circuits to code, late nights to big breakthroughs, Mamata has built her future one problem at a time. We're so proud of her hard work and can't wait to celebrate this milestone together.</p>
+      </div>
 
       <!-- Interactive PCB: close the switch, current flows, the LED blooms into a rose -->
       <div class="circuit-toy">
